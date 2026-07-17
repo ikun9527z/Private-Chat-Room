@@ -1,4 +1,4 @@
-# MyWeChat 聊天应用
+# Private Chat Room 聊天应用
 
 ## 项目简介
 这是一个基于 WebSocket 的实时聊天应用，支持多人在线聊天、文件共享和消息管理功能。
@@ -26,7 +26,7 @@
 ### 安装步骤
 1. 克隆项目
 ```bash
-git clone https://github.com/yourusername/MyWeChat.git
+git clone https://github.com/yourusername/MyWeChat.git](https://github.com/ikun9527z/Private-Chat-Room/tree/master
 cd MyWeChat
 ```
 
@@ -76,3 +76,11 @@ MyWeChat/
 
 ## 许可证
 本项目采用 MIT 许可证
+<em>PC演示</em>
+  ![Raw GitHub Image](https://raw.githubusercontent.com/ikun9527z/Private-Chat-Room/master/DemoPC.png)
+<em>Pad演示</em>
+  ![Raw GitHub Image](https://raw.githubusercontent.com/ikun9527z/Private-Chat-Room/master/DemoPad.jpg)
+<em>Pe演示</em>
+  ![Raw GitHub Image](https://raw.githubusercontent.com/ikun9527z/Private-Chat-Room/master/DemoPe.jpg)
+<em>Tool演示</em>
+  ![Raw GitHub Image](https://raw.githubusercontent.com/ikun9527z/Private-Chat-Room/master/Admin.png)
