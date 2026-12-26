@@ -1,24 +1,38 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ededed">
     <title>聊天室</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="chat-container">
         <div class="profile-section" id="profile-section">
-            <div class="material-input">
-                <input type="text" id="nickname" placeholder="输入昵称">
-                <label for="nickname">输入昵称</label>
+            <div class="profile-heading">
+                <div class="app-logo">聊</div>
+                <div class="profile-heading-text">
+                    <h1>聊天室</h1>
+                    <p>输入昵称即可加入群聊</p>
+                </div>
             </div>
-            <button id="join-btn">加入聊天</button>
+            <div class="profile-form">
+                <div class="material-input">
+                    <input type="text" id="nickname" maxlength="24" autocomplete="off" placeholder="输入昵称">
+                    <label for="nickname">输入昵称</label>
+                </div>
+                <button id="join-btn">加入聊天</button>
+            </div>
         </div>
 
         <div class="user-bar" id="user-bar" style="display:none;">
             <div id="user-bar-avatar" class="avatar-letter"></div>
             <span id="user-bar-nickname" class="user-bar-nickname"></span>
+            <span id="connection-status" class="connection-status" data-state="connecting">连接中…</span>
+            <span id="online-count" class="online-count"></span>
+            <button id="audio-call-btn" class="call-btn" type="button" title="发起语音通话" aria-label="发起语音通话">📞</button>
+            <button id="video-call-btn" class="call-btn" type="button" title="发起视频通话" aria-label="发起视频通话">📹</button>
             <button id="logout-btn" class="logout-btn">退出</button>
         </div>
 
@@ -26,13 +40,65 @@
             <!-- 消息将在这里动态添加 -->
         </div>
 
+        <div class="voice-panel" id="voice-panel" style="display:none;">
+            <span class="voice-panel-dot"></span>
+            <span class="voice-panel-time" id="voice-panel-time">00:00</span>
+            <span class="voice-panel-hint">正在录制语音消息</span>
+            <button type="button" id="voice-cancel-btn" class="voice-cancel-btn">取消</button>
+            <button type="button" id="voice-send-btn" class="voice-send-btn">发送</button>
+        </div>
+
         <div class="input-section">
-            <input type="text" id="message-input" placeholder="输入消息...">
             <div class="file-upload-wrapper">
                 <input type="file" id="file-upload" accept="image/*,.pdf,.doc,.docx" class="custom-file-input">
                 <label for="file-upload" class="custom-file-label">文件</label>
             </div>
+            <button type="button" id="voice-btn" class="mic-btn voice-btn" title="发送语音消息" aria-label="发送语音消息">🎙️</button>
+            <button type="button" id="mic-btn" class="mic-btn" title="语音输入" aria-label="语音输入">🎤</button>
+            <input type="text" id="message-input" maxlength="4000" autocomplete="off" placeholder="输入消息…">
             <button id="send-btn">发送</button>
+        </div>
+    </div>
+
+    <!-- 选择通话对象 -->
+    <div class="call-overlay" id="call-picker" style="display:none;">
+        <div class="call-dialog">
+            <h3 id="call-picker-title">选择通话对象</h3>
+            <div class="call-picker-list" id="call-picker-list"></div>
+            <button type="button" id="call-picker-close" class="call-dialog-btn secondary">取消</button>
+        </div>
+    </div>
+
+    <!-- 来电提示 -->
+    <div class="call-overlay" id="incoming-call" style="display:none;">
+        <div class="call-dialog incoming-dialog">
+            <div class="incoming-avatar" id="incoming-avatar">A</div>
+            <div class="incoming-name" id="incoming-name"></div>
+            <div class="incoming-type" id="incoming-type">语音通话</div>
+            <div class="incoming-actions">
+                <button type="button" id="incoming-reject" class="call-dialog-btn danger">拒绝</button>
+                <button type="button" id="incoming-accept" class="call-dialog-btn accept">接听</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通话中 -->
+    <div class="call-stage" id="call-stage" style="display:none;">
+        <div class="call-stage-media" id="call-stage-media">
+            <video id="remote-video" class="remote-video" autoplay playsinline></video>
+            <div class="call-audio-visual" id="call-audio-visual">
+                <div class="call-avatar" id="call-remote-avatar">A</div>
+                <div class="call-remote-name" id="call-remote-name"></div>
+            </div>
+            <video id="local-video" class="local-video" autoplay playsinline muted></video>
+            <div class="call-timer" id="call-timer">00:00</div>
+            <div class="call-status" id="call-status">正在呼叫…</div>
+            <audio id="remote-audio" autoplay></audio>
+        </div>
+        <div class="call-controls">
+            <button type="button" id="call-mute-btn" class="call-control-btn" title="静音">🎤</button>
+            <button type="button" id="call-camera-btn" class="call-control-btn" title="关闭摄像头" style="display:none;">📷</button>
+            <button type="button" id="call-hangup-btn" class="call-hangup-btn">挂断</button>
         </div>
     </div>
     <script src="js/chat.js"></script>
